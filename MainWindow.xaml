@@ -1,0 +1,65 @@
+﻿<Window x:Class="System_Programming_DZ_3.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:System_Programming_DZ_3.Models"
+        Title="Генератор чисел"
+        Height="700"
+        Width="900"
+        WindowStartupLocation="CenterScreen">
+    <!-- Ресурсы окна: определяем ViewModel как статический ресурс -->
+    <Window.Resources>
+        <models:NumbersGenerator x:Key="vm" />
+    </Window.Resources>
+    <!-- Основная сетка с колонками и строками для размещения элементов -->
+    <Grid DataContext="{StaticResource vm}" Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель для ввода диапазона чисел -->
+        <StackPanel Orientation="Horizontal" Grid.ColumnSpan="2" Margin="0,0,0,10" HorizontalAlignment="Center">
+            <TextBlock Text="Минимум:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox Width="60" Text="{Binding Min, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,15,0"/>
+            <TextBlock Text="Максимум:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox Width="60" Text="{Binding Max, UpdateSourceTrigger=PropertyChanged}" />
+        </StackPanel>
+        <!-- Группа для квадратов: содержит кнопки управления и область вывода -->
+        <GroupBox Header="Квадраты" Grid.Row="1" Grid.Column="0" Margin="5">
+            <StackPanel>
+                <!-- Кнопки для управления генерацией квадратов -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,5">
+                    <Button Content="Старт/Продолжить" Command="{Binding StartSquaresCommand}" Width="110" Margin="5"/>
+                    <Button Content="Пауза" Command="{Binding PauseSquaresCommand}" Width="75" Margin="5"/>
+                    <Button Content="Рестарт" Command="{Binding RestartSquaresCommand}" Width="75" Margin="5"/>
+                    <Button Content="Очистить" Command="{Binding ClearSquaresCommand}" Width="75" Margin="5"/>
+                </StackPanel>
+                <!-- Область вывода результатов квадратов с прокруткой -->
+                <ScrollViewer Height="400" VerticalScrollBarVisibility="Auto">
+                    <TextBox Text="{Binding SquaresResult}" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                </ScrollViewer>
+            </StackPanel>
+        </GroupBox>
+        <!-- Группа для факториалов: аналогично группе квадратов -->
+        <GroupBox Header="Факториалы" Grid.Row="1" Grid.Column="1" Margin="5">
+            <StackPanel>
+                <!-- Кнопки для управления генерацией факториалов -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,5">
+                    <Button Content="Старт/Продолжить" Command="{Binding StartFactorialsCommand}" Width="110" Margin="5"/>
+                    <Button Content="Пауза" Command="{Binding PauseFactorialsCommand}" Width="75" Margin="5"/>
+                    <Button Content="Рестарт" Command="{Binding RestartFactorialsCommand}" Width="75" Margin="5"/>
+                    <Button Content="Очистить" Command="{Binding ClearFactorialsCommand}" Width="75" Margin="5"/>
+                </StackPanel>
+                <!-- Область вывода результатов факториалов с прокруткой -->
+                <ScrollViewer Height="400" VerticalScrollBarVisibility="Auto">
+                    <TextBox Text="{Binding FactorialsResult}" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                </ScrollViewer>
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</Window>
